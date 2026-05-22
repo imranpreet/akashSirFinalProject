@@ -37,8 +37,10 @@ function App() {
       {isAuthenticated ? (
         <div className="flex h-screen bg-gray-50">
           <Sidebar open={sidebarOpen} currentUser={currentUser} />
-          <div className="flex-1 flex flex-col overflow-hidden">
-            <Navbar onMenuToggle={() => setSidebarOpen(!sidebarOpen)} onLogout={handleLogout} currentUser={currentUser} />
+          <div className="flex-1 flex flex-col overflow-hidden lg:ml-[280px]">
+            <div className="lg:hidden">
+              <Navbar onMenuToggle={() => setSidebarOpen(!sidebarOpen)} onLogout={handleLogout} currentUser={currentUser} />
+            </div>
             <main className="flex-1 overflow-auto">
               <Routes>
                 <Route path="/dashboard" element={<Dashboard currentUser={currentUser} />} />
@@ -50,7 +52,6 @@ function App() {
                 <Route path="/" element={<Dashboard currentUser={currentUser} />} />
               </Routes>
             </main>
-            <Footer />
           </div>
         </div>
       ) : (

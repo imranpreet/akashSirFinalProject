@@ -1,78 +1,248 @@
-import { MapPin, Clock, DollarSign, Star, Search, Filter } from 'lucide-react'
+import { Lock, RefreshCw, Check, Clock, Loader2 } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 
-export default function ActivitySuggestions() {
-  const [searchTerm, setSearchTerm] = useState('')
-  const [selectedCategory, setSelectedCategory] = useState('all')
+export default function ActivitySuggestions({ currentUser }) {
+  const navigate = useNavigate()
+  const days = ['FRI 18', 'SAT 19', 'SUN 20', 'MON 21', 'TUE 22', 'WED 23', 'THU 24']
+  const times = ['10:00', '12:00', '14:00', '16:00', '18:00', '20:00', '22:00']
+  
+  const [gridData, setGridData] = useState([
+    [2, 4, 3, 2, 0, 1, 1], // 10:00
+    [1, 6, 4, 1, 1, 1, 1], // 12:00
+    [3, 8, 4, 1, 1, 0, 1], // 14:00
+    [4, 6, 4, 1, 1, 1, 2], // 16:00
+    [7, 4, 4, 3, 2, 1, 2], // 18:00
+    [8, 8, 3, 3, 3, 3, 3], // 20:00
+    [4, 6, 2, 1, 2, 2, 2], // 22:00
+  ])
 
-  const activities = [
-    { id: 1, name: 'Sunset Beach Volleyball', category: 'Sports', location: 'Sunny Beach', price: 'Free', rating: 4.8, image: '🏐' },
-    { id: 2, name: 'Italian Restaurant', category: 'Dining', location: 'Downtown', price: '$30-50', rating: 4.6, image: '🍝' },
-    { id: 3, name: 'Cinema Multiplex', category: 'Entertainment', location: 'City Center', price: '$12-15', rating: 4.5, image: '🎬' },
-    { id: 4, name: 'Mountain Hiking Trail', category: 'Adventure', location: 'North Hills', price: 'Free', rating: 4.9, image: '⛰️' },
-    { id: 5, name: 'Art Gallery', category: 'Culture', location: 'Arts District', price: '$8', rating: 4.7, image: '🎨' },
-    { id: 6, name: 'Bowling Alley', category: 'Entertainment', location: 'Westside', price: '$20-30', rating: 4.4, image: '🎳' },
+  const [selectedCell, setSelectedCell] = useState({ row: 5, col: 1 }) // Default SAT 20:00
+  const [isSyncing, setIsSyncing] = useState(false)
+  const [isLocking, setIsLocking] = useState(false)
+
+  const handleSync = () => {
+    setIsSyncing(true)
+    setTimeout(() => {
+      // Randomize some grid data slightly to simulate sync
+      const newData = gridData.map(row => row.map(val => {
+        const change = Math.floor(Math.random() * 3) - 1 // -1, 0, or 1
+        return Math.max(0, Math.min(8, val + change))
+      }))
+      setGridData(newData)
+      setIsSyncing(false)
+    }, 1500)
+  }
+
+  const handleLock = () => {
+    setIsLocking(true)
+    setTimeout(() => {
+      navigate('/polls')
+    }, 1000)
+  }
+
+  const getCellColor = (val) => {
+    if (val === 0) return 'bg-gray-100'
+    if (val <= 2) return 'bg-[#ffe4d6]'
+    if (val <= 4) return 'bg-[#ffc9b3]'
+    if (val <= 6) return 'bg-[#ff9666]'
+    if (val === 7) return 'bg-[#ff7a3e]'
+    return 'bg-[#FF5A1F]' // 8
+  }
+
+  const syncMembers = [
+    { name: 'Alex Rivera', status: 'GOOGLE CAL', dot: 'bg-emerald-500' },
+    { name: 'Chloe Chen', status: 'GOOGLE CAL', dot: 'bg-emerald-500' },
+    { name: 'Marcus Tate', status: 'SET BY HAND', dot: 'bg-yellow-500' },
+    { name: 'Elena Vega', status: 'OUTLOOK', dot: 'bg-emerald-500' },
+    { name: 'Jordan Sims', status: 'INVITE SENT', dot: 'bg-gray-300' },
+    { name: 'Sami Park', status: 'GOOGLE CAL', dot: 'bg-emerald-500' },
+    { name: 'Riley Knox', status: 'GOOGLE CAL', dot: 'bg-emerald-500' },
+    { name: 'Leo Marsh', status: 'SET BY HAND', dot: 'bg-yellow-500' },
   ]
 
-  const categories = ['all', 'Sports', 'Dining', 'Entertainment', 'Adventure', 'Culture']
-  const filtered = activities.filter(a => (selectedCategory === 'all' || a.category === selectedCategory) && a.name.toLowerCase().includes(searchTerm.toLowerCase()))
-
   return (
-    <div className="p-6 max-w-7xl mx-auto">
-      <h1 className="text-4xl font-bold mb-8">Activity Suggestions</h1>
-
-      <div className="bg-white rounded-lg shadow p-6 mb-8">
-        <div className="flex gap-4 mb-4">
-          <div className="flex-1 relative">
-            <Search className="absolute left-3 top-3 text-gray-400" size={20} />
-            <input type="text" placeholder="Search activities..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-600" />
+    <div className="min-h-screen bg-[#fbf9f6] text-gray-900 font-sans p-6 md:p-10">
+      <div className="max-w-7xl mx-auto">
+        {/* Navigation */}
+        <nav className="flex justify-between items-center py-4 border-b border-gray-200 mb-12">
+          <div className="text-3xl font-black tracking-tighter flex items-center">
+            GATHER<span className="text-[#FF5A1F]">-</span>
           </div>
-          <button className="px-6 py-2.5 border border-gray-300 rounded-lg hover:bg-gray-50">
-            <Filter size={18} /> More
-          </button>
+          <div className="hidden md:flex items-center gap-10 text-[11px] font-bold tracking-widest text-gray-400 uppercase">
+            <span onClick={() => navigate('/dashboard')} className="hover:text-gray-900 cursor-pointer transition-colors">Overview</span>
+            <span className="text-[#FF5A1F] cursor-pointer">Sync</span>
+            <span onClick={() => navigate('/scheduling')} className="hover:text-gray-900 cursor-pointer transition-colors">Venues</span>
+          </div>
+          <div className="flex items-center gap-4">
+            <span className="text-[11px] font-bold tracking-widest text-gray-400 uppercase hidden md:block">
+              {currentUser?.name || 'Alex Rivera'}
+            </span>
+            <div className="w-10 h-10 rounded-full bg-[#FF5A1F] text-white flex items-center justify-center text-sm font-bold shadow-md">
+              {currentUser?.name ? currentUser.name.substring(0,2).toUpperCase() : 'AR'}
+            </div>
+          </div>
+        </nav>
+
+        {/* Header Section */}
+        <div className="mb-10">
+          <div className="text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-4">
+            Group • Tahoe Trip 2024
+          </div>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+              <h1 className="text-6xl md:text-7xl font-black tracking-tighter uppercase text-gray-900 leading-none mb-3">
+                Overlap Grid
+              </h1>
+              <p className="font-serif italic text-2xl text-gray-400">
+                Finding the perfect window for all 8 members.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-4">
+              <button 
+                onClick={handleSync}
+                disabled={isSyncing}
+                className="flex items-center justify-center min-w-[160px] gap-2 px-5 py-3 rounded-full text-[10px] font-bold tracking-widest uppercase bg-white border border-gray-200 text-gray-600 hover:border-gray-300 transition-colors shadow-sm disabled:opacity-70">
+                {isSyncing ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5" />} 
+                {isSyncing ? 'Syncing...' : 'Resync Calendars'}
+              </button>
+              <button 
+                onClick={handleLock}
+                className="flex items-center gap-2 px-6 py-3 rounded-full text-[10px] font-bold tracking-widest uppercase bg-[#FF5A1F] text-white shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                {isLocking ? <Check className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5" />}
+                {isLocking ? 'Locked!' : `Lock ${days[selectedCell.col].split(' ')[0]} ${times[selectedCell.row]}`}
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div className="flex gap-2 flex-wrap">
-          {categories.map(cat => (
-            <button key={cat} onClick={() => setSelectedCategory(cat)} className={`px-4 py-2 rounded-full font-medium ${selectedCategory === cat ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}>
-              {cat.charAt(0).toUpperCase() + cat.slice(1)}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        <div className="lg:col-span-3 space-y-4">
-          {filtered.map(activity => (
-            <div key={activity.id} className="bg-white rounded-lg shadow hover:shadow-lg p-6 flex gap-6">
-              <div className="text-6xl">{activity.image}</div>
-              <div className="flex-1">
-                <span className="inline-block px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-xs font-bold mb-2">{activity.category}</span>
-                <h3 className="text-2xl font-bold">{activity.name}</h3>
-
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-3 my-3 py-3 border-t border-b border-gray-200">
-                  <div><p className="text-xs text-gray-500">LOCATION</p><p className="flex items-center gap-1"><MapPin size={14} /> {activity.location}</p></div>
-                  <div><p className="text-xs text-gray-500">PRICE</p><p className="flex items-center gap-1"><DollarSign size={14} /> {activity.price}</p></div>
-                  <div><p className="text-xs text-gray-500">RATING</p><p className="flex items-center gap-1"><Star size={14} /> {activity.rating}</p></div>
+        <div className="flex flex-col lg:flex-row gap-6 mb-16">
+          {/* Overlap Grid */}
+          <div className="lg:w-2/3 bg-white rounded-[2rem] p-8 shadow-sm border border-gray-100/50 flex flex-col">
+            <div className="overflow-x-auto flex-1">
+              <div className="min-w-[600px]">
+                {/* Header Row */}
+                <div className="grid grid-cols-8 gap-3 mb-4">
+                  <div className="col-span-1"></div>
+                  {days.map(day => (
+                    <div key={day} className="text-center text-[9px] font-bold tracking-widest text-gray-400 uppercase">
+                      {day}
+                    </div>
+                  ))}
                 </div>
 
-                <div className="flex gap-3">
-                  <button className="flex-1 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">Add to Plans</button>
-                  <button className="px-4 py-2 border border-gray-300 rounded-lg"><Star size={18} /></button>
+                {/* Grid Rows */}
+                <div className="space-y-3">
+                  {times.map((time, rowIdx) => (
+                    <div key={time} className="grid grid-cols-8 gap-3 items-center">
+                      <div className="col-span-1 text-right text-[10px] font-bold tracking-widest text-gray-400 pr-2">
+                        {time}
+                      </div>
+                      {gridData[rowIdx].map((val, colIdx) => {
+                        const isMatch = rowIdx === selectedCell.row && colIdx === selectedCell.col
+                        return (
+                          <div key={colIdx} className="relative">
+                            <div 
+                              onClick={() => setSelectedCell({ row: rowIdx, col: colIdx })}
+                              className={`w-full h-12 rounded-xl transition-transform hover:scale-105 cursor-pointer flex items-center justify-center text-[10px] font-bold ${getCellColor(val)} ${val >= 7 ? 'text-black/60' : 'text-transparent'} ${isMatch ? 'border-2 border-gray-900 shadow-md scale-105' : ''}`}
+                            >
+                              {val >= 7 ? `${val}/8` : ''}
+                            </div>
+                            {isMatch && (
+                              <div className="absolute -top-2 -right-2 bg-gray-900 text-white text-[8px] font-bold tracking-widest px-2 py-0.5 rounded-full z-10 border border-white">
+                                MATCH
+                              </div>
+                            )}
+                          </div>
+                        )
+                      })}
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
-          ))}
-        </div>
 
-        <div className="bg-white rounded-lg shadow p-6 sticky top-24">
-          <h2 className="text-lg font-bold mb-4">Popular This Week</h2>
-          <div className="space-y-3">
-            <div className="flex justify-between"><span>Beach Activities</span><span className="font-bold text-indigo-600">↑ 42%</span></div>
-            <div className="flex justify-between"><span>Dining</span><span className="font-bold text-purple-600">↑ 28%</span></div>
-            <div className="flex justify-between"><span>Sports</span><span className="font-bold text-pink-600">↑ 15%</span></div>
+            {/* Grid Footer/Legend */}
+            <div className="mt-8 pt-8 border-t border-gray-100 flex justify-between items-center">
+              <div className="text-[10px] font-bold tracking-widest text-gray-400 uppercase">
+                Friends Free
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="text-[10px] font-bold text-gray-300">0</span>
+                <div className="flex gap-1.5">
+                  {[0, 2, 4, 6, 7, 8].map(v => (
+                    <div key={v} className={`w-3 h-3 rounded-full ${getCellColor(v)}`}></div>
+                  ))}
+                </div>
+                <span className="text-[10px] font-bold text-gray-900">8</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Sidebar */}
+          <div className="lg:w-1/3 flex flex-col gap-6">
+            <div className="bg-[#111] rounded-[2rem] p-8 shadow-xl text-white transition-all">
+              <div className="text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-4">
+                Selected Window
+              </div>
+              <h2 className="text-5xl font-black tracking-tighter mb-2">
+                {days[selectedCell.col].split(' ')[0]} {times[selectedCell.row]}
+              </h2>
+              <p className="text-gray-400 text-sm mb-8 font-medium">
+                {gridData[selectedCell.row][selectedCell.col]} of 8 free • 2-hour window
+              </p>
+              <button 
+                onClick={handleLock}
+                className={`w-full text-white py-4 rounded-xl text-xs font-bold tracking-wider uppercase flex justify-center items-center gap-2 transition-colors ${
+                  isLocking ? 'bg-green-600' : 'bg-[#FF5A1F] hover:bg-[#e04c17]'
+                }`}>
+                <Check className="w-4 h-4" /> {isLocking ? 'Redirecting...' : 'Create Event'}
+              </button>
+            </div>
+
+            <div className="bg-white rounded-[2rem] p-8 shadow-sm border border-gray-100/50">
+              <div className="flex items-center gap-2 text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-6">
+                <Clock className="w-3.5 h-3.5 text-[#FF5A1F]" /> Runner-up Windows
+              </div>
+              
+              <div className="space-y-4">
+                <div className="flex justify-between items-center pb-4 border-b border-gray-100">
+                  <div>
+                    <div className="font-bold text-gray-900 mb-0.5">Friday</div>
+                    <div className="text-xs text-gray-400">18:00 — 20:00</div>
+                  </div>
+                  <div className="text-sm font-bold text-[#FF5A1F]">7/8</div>
+                </div>
+                <div className="flex justify-between items-center">
+                  <div>
+                    <div className="font-bold text-gray-900 mb-0.5">Sat</div>
+                    <div className="text-xs text-gray-400">12:00 — 14:00</div>
+                  </div>
+                  <div className="text-sm font-bold text-[#FF5A1F]">7/8</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+
+        {/* Connected Members */}
+        <div className="mb-20">
+          <div className="text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-6 pl-2">
+            Calendar Sync • 6 of 8 connected
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {syncMembers.map((member, i) => (
+              <div key={i} className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100/50 flex items-center gap-4 hover:border-gray-300 transition-colors cursor-pointer">
+                <div className={`w-2 h-2 rounded-full ${member.dot} flex-shrink-0`}></div>
+                <div>
+                  <div className="font-bold text-sm text-gray-900">{member.name}</div>
+                  <div className="text-[9px] font-bold tracking-widest text-gray-400 uppercase mt-1">{member.status}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
       </div>
     </div>
   )
