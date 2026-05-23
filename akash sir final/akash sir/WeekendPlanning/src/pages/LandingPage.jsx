@@ -101,7 +101,7 @@ export default function LandingPage() {
       <section 
         className="relative pt-48 pb-32 px-6 text-center overflow-hidden"
         style={{
-          backgroundImage: `url('/src/weekendbaknd.jpg')`,
+          backgroundImage: `url('/weekendbaknd.jpg')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',
@@ -152,7 +152,7 @@ export default function LandingPage() {
           <div 
             className="rounded-3xl shadow-2xl relative overflow-hidden flex items-center"
             style={{
-              backgroundImage: `linear-gradient(to right, rgba(239, 68, 68, 0.65) 0%, rgba(220, 38, 38, 0.35) 50%, rgba(220, 38, 38, 0.15) 100%), url('/src/1.jpg')`,
+              backgroundImage: `linear-gradient(to right, rgba(239, 68, 68, 0.65) 0%, rgba(220, 38, 38, 0.35) 50%, rgba(220, 38, 38, 0.15) 100%), url('/1.jpg')`,
               backgroundSize: 'cover',
               backgroundPosition: 'right center',
               backgroundRepeat: 'no-repeat',
@@ -187,22 +187,22 @@ export default function LandingPage() {
               { 
                 title: 'Smart Scheduling', 
                 desc: 'Find common free times with intelligent algorithms that analyze everyone\'s availability.',
-                image: '/src/5.jpg'
+                image: '/5.jpg'
               },
               { 
                 title: 'Activities Discovery', 
                 desc: 'Explore thousands of activities tailored to your group\'s interests and preferences.',
-                image: '/src/6.jpg'
+                image: '/6.jpg'
               },
               { 
                 title: 'Group Polling', 
                 desc: 'Make democratic decisions with transparent voting and real-time results.',
-                image: '/src/7.jpg'
+                image: '/7.jpg'
               },
               { 
                 title: 'Social Network', 
                 desc: 'Connect with like-minded people and build lasting friendships.',
-                image: '/src/8.jpg'
+                image: '/8.jpg'
               }
             ].map((f, i) => (
               <div key={i} className="bg-white rounded-2xl border-4 border-black shadow-xl hover:shadow-2xl transition overflow-hidden flex flex-col">
@@ -383,7 +383,7 @@ export default function LandingPage() {
       <section 
         className="py-40 px-6 bg-black text-white relative overflow-hidden"
         style={{
-          backgroundImage: `linear-gradient(135deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.4) 100%), url('/src/9.jpg')`,
+          backgroundImage: `linear-gradient(135deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.4) 100%), url('/9.jpg')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',
@@ -436,42 +436,42 @@ export default function LandingPage() {
                     role: 'Adventure Enthusiast',
                     location: 'New York, USA',
                     quote: 'WeekendPlanning made organizing group trips so easy. No more endless texts!',
-                    image: '/src/21.jpg'
+                    image: '/21.jpg'
                   },
                   {
                     name: 'Sophia Chen',
                     role: 'Social Butterfly',
                     location: 'San Francisco, USA',
                     quote: 'Love the polling feature! Deciding where to eat as a group is now quick and fair.',
-                    image: '/src/22.jpg'
+                    image: '/22.jpg'
                   },
                   {
                     name: 'Marcus Webb',
                     role: 'Sports Fan',
                     location: 'Los Angeles, USA',
                     quote: 'The scheduling algorithm is genius. Finds times that work for everyone instantly!',
-                    image: '/src/23.jpg'
+                    image: '/23.jpg'
                   },
                   {
                     name: 'Emma Roberts',
                     role: 'Creative Artist',
                     location: 'Austin, USA',
                     quote: 'The social networking helps me connect with like-minded people. Highly recommend!',
-                    image: '/src/24.jpg'
+                    image: '/24.jpg'
                   },
                   {
                     name: 'David Wilson',
                     role: 'Weekend Warrior',
                     location: 'Seattle, USA',
                     quote: 'Best app for coordinating with friends. Saves so much time and stress.',
-                    image: '/src/25.jpg'
+                    image: '/25.jpg'
                   },
                   {
                     name: 'Lisa Anderson',
                     role: 'Travel Blogger',
                     location: 'Miami, USA',
                     quote: 'Perfect for planning group getaways. My friends love it as much as I do!',
-                    image: '/src/26.jpg'
+                    image: '/26.jpg'
                   }
                 ].map((testimonial, i) => (
                   <div key={i} className="min-w-full px-4 md:px-8">
@@ -575,57 +575,57 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
             {[
               {
-                image: '/src/3.jpg',
+                image: '/3.jpg',
                 title: 'THE BIGGEST MISUNDERSTANDING ABOUT SMART SCHEDULING',
                 category: 'Smart Scheduling',
                 author: 'Chad Ostrowski'
               },
               {
-                image: '/src/4.jpg',
+                image: '/4.jpg',
                 title: 'CREATING A FEAR-FREE GROUP PLANNING EXPERIENCE',
                 subtitle: '8 STRATEGIES TO EMPOWER YOUR FRIENDS',
                 category: 'Decision Making',
                 author: 'Chad Ostrowski'
               },
               {
-                image: '/src/5.jpg',
+                image: '/5.jpg',
                 title: 'NOT EVERYTHING NEEDS TO BE ALIGNED BUT THESE THINGS DO',
                 category: 'Weekend Planning',
                 author: 'Chad Ostrowski'
               },
               {
-                image: '/src/6.jpg',
+                image: '/6.jpg',
                 title: 'SUSTAINED SILENT PLANNING (SSP)',
                 subtitle: 'A CLEAR, RESEARCH-DRIVEN GUIDE FOR FRIENDS',
                 category: 'Team Coordination',
                 author: 'Suznne Rasmussen'
               },
               {
-                image: '/src/7.jpg',
+                image: '/7.jpg',
                 title: 'WHAT INSTRUCTIONAL ALIGNMENT REALLY REQUIRES',
                 category: 'Social Connection',
                 author: 'Chad Ostrowski'
               },
               {
-                image: '/src/8.jpg',
+                image: '/8.jpg',
                 title: 'GUIDING FRIENDS TOWARD EFFECTIVE RESEARCH-BASED PRACTICES',
                 category: 'Fun Ideas',
                 author: 'Suznne Rasmussen'
               },
               {
-                image: '/src/9.jpg',
+                image: '/9.jpg',
                 title: 'WHAT INSTRUCTIONAL COHERENCE ACTUALLY LOOKS LIKE IN THE WEEKEND',
                 category: 'Group Activities',
                 author: 'Chad Ostrowski'
               },
               {
-                image: '/src/10.jpg',
+                image: '/10.jpg',
                 title: 'THE THING MOST PEOPLE GET WRONG ABOUT THE GROUP METHOD',
                 category: 'Decision Making',
                 author: 'Chad Ostrowski'
               },
               {
-                image: '/src/11.jpg',
+                image: '/11.jpg',
                 title: 'WHAT FRIENDS EXPERIENCE WHEN PLANNING TOGETHER',
                 category: 'Social Connection',
                 author: 'Chad Ostrowski'
@@ -724,7 +724,7 @@ export default function LandingPage() {
       <section 
         className="py-24 px-6 bg-black text-black relative overflow-hidden"
         style={{
-          backgroundImage: `linear-gradient(135deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.3) 100%), url('/src/aaa.jpg')`,
+          backgroundImage: `linear-gradient(135deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.3) 100%), url('/aaa.jpg')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',
@@ -749,7 +749,7 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             {/* Left Side - Image */}
             <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-black">
-              <img src="/src/11.jpg" alt="team meeting" className="w-full h-full object-cover" />
+              <img src="/11.jpg" alt="team meeting" className="w-full h-full object-cover" />
             </div>
 
             {/* Right Side - Content */}

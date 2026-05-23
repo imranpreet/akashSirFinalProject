@@ -29,7 +29,7 @@ export default function AboutPage() {
       <section 
         className="relative pt-48 pb-32 px-3 text-center overflow-hidden"
         style={{
-          backgroundImage: `url('/src/11.jpg')`,
+          backgroundImage: `url('/11.jpg')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',
@@ -68,7 +68,7 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-black">
-              <img src="/src/10.jpg" alt="team" className="w-full h-full object-cover" />
+              <img src="/10.jpg" alt="team" className="w-full h-full object-cover" />
             </div>
           </div>
 
@@ -83,25 +83,25 @@ export default function AboutPage() {
                   icon: <Users size={48} />,
                   title: 'Community First',
                   description: 'We believe in the power of bringing people together. Our platform brings friends closer and makes group coordination seamless and enjoyable.',
-                  image: '/src/1.jpg'
+                  image: '/1.jpg'
                 },
                 {
                   icon: <Target size={48} />,
                   title: 'Smart Solutions',
                   description: 'Every feature is designed to save time and reduce friction. We focus on intelligent design that works intuitively for everyone.',
-                  image: '/src/2.jpg'
+                  image: '/2.jpg'
                 },
                 {
                   icon: <Zap size={48} />,
                   title: 'Fast & Simple',
                   description: 'Complexity is the enemy. We keep things straightforward and user-friendly. Simple solutions for everyday problems.',
-                  image: '/src/3.jpg'
+                  image: '/3.jpg'
                 },
                 {
                   icon: <Heart size={48} />,
                   title: 'Care About Users',
                   description: 'Your feedback shapes every decision we make. We listen, learn, and continuously improve based on your needs.',
-                  image: '/src/4.jpg'
+                  image: '/4.jpg'
                 }
               ].map((value, i) => (
                 <div key={i} className="rounded-3xl overflow-hidden border-4 border-black hover:shadow-2xl transition flex flex-row bg-white min-h-96">
@@ -149,7 +149,7 @@ export default function AboutPage() {
       <section 
         className="py-40 px-3 relative"
         style={{
-          backgroundImage: `url('/src/wwepln.jpg')`,
+          backgroundImage: `url('/wwepln.jpg')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',
@@ -161,7 +161,7 @@ export default function AboutPage() {
           <h2 className="text-7xl md:text-8xl font-black text-white mb-16 drop-shadow-lg">Why We Started WeekendPlanning</h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-20">
             <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-black h-96">
-              <img src="/src/24.jpg" alt="team meeting" className="w-full h-full object-cover" />
+              <img src="/24.jpg" alt="team meeting" className="w-full h-full object-cover" />
             </div>
             <div>
               <p className="text-2xl text-white font-bold leading-relaxed mb-6 drop-shadow-lg">
@@ -476,12 +476,12 @@ export default function AboutPage() {
           <h2 className="text-7xl md:text-8xl font-black text-black mb-20 text-center">Leadership Team</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-20">
             {[
-              { name: 'Alex Chen', role: 'Co-Founder & CEO', bio: 'Former Google PM with 10+ years in tech', image: '/src/21.jpg' },
-              { name: 'Sarah Johnson', role: 'Co-Founder & CTO', bio: 'Stanford CS grad, expert in distributed systems', image: '/src/22.jpg' },
-              { name: 'Marcus Williams', role: 'Head of Product', bio: 'Led product teams at Facebook, now shaping our vision', image: '/src/23.jpg' },
-              { name: 'Emily Chen', role: 'VP of Design', bio: 'Award-winning designer focused on user experience', image: '/src/24.jpg' },
-              { name: 'David Rodriguez', role: 'VP of Engineering', bio: 'Built scalable systems for 1M+ users', image: '/src/25.jpg' },
-              { name: 'Lisa Thompson', role: 'VP of Marketing', bio: 'Growth expert who scaled 5 startups', image: '/src/26.jpg' }
+              { name: 'Alex Chen', role: 'Co-Founder & CEO', bio: 'Former Google PM with 10+ years in tech', image: '/21.jpg' },
+              { name: 'Sarah Johnson', role: 'Co-Founder & CTO', bio: 'Stanford CS grad, expert in distributed systems', image: '/22.jpg' },
+              { name: 'Marcus Williams', role: 'Head of Product', bio: 'Led product teams at Facebook, now shaping our vision', image: '/23.jpg' },
+              { name: 'Emily Chen', role: 'VP of Design', bio: 'Award-winning designer focused on user experience', image: '/24.jpg' },
+              { name: 'David Rodriguez', role: 'VP of Engineering', bio: 'Built scalable systems for 1M+ users', image: '/25.jpg' },
+              { name: 'Lisa Thompson', role: 'VP of Marketing', bio: 'Growth expert who scaled 5 startups', image: '/26.jpg' }
             ].map((member, i) => (
               <div key={i} className="text-center">
                 <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-black mb-6 h-80 object-cover">
@@ -525,7 +525,7 @@ export default function AboutPage() {
           <h2 className="text-7xl md:text-8xl font-black text-black mb-16 text-center">Our Vision for The Future</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
             <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-black h-96">
-              <img src="/src/26.jpg" alt="future vision" className="w-full h-full object-cover" />
+              <img src="/26.jpg" alt="future vision" className="w-full h-full object-cover" />
             </div>
             <div>
               <p className="text-2xl text-gray-700 leading-relaxed mb-6">

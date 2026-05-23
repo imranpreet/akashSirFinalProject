@@ -54,7 +54,7 @@ export default function ContactPage() {
       <section 
         className="relative pt-48 pb-32 px-3 text-center overflow-hidden"
         style={{
-          backgroundImage: `url('/src/10.jpg')`,
+          backgroundImage: `url('/10.jpg')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',

@@ -8,37 +8,37 @@ export default function FeaturesPage() {
     {
       title: 'Smart Scheduling',
       description: 'AI-powered algorithm finds the perfect time that works for everyone in seconds',
-      image: '/src/5.jpg',
+      image: '/5.jpg',
       icon: <Clock size={56} />
     },
     {
       title: 'Instant Polling',
       description: 'Make group decisions democratically. Vote on activities, restaurants, and dates',
-      image: '/src/6.jpg',
+      image: '/6.jpg',
       icon: <BarChart3 size={56} />
     },
     {
       title: 'Group Coordination',
       description: 'Keep everyone in sync with real-time notifications and a shared planning dashboard',
-      image: '/src/7.jpg',
+      image: '/7.jpg',
       icon: <Users size={56} />
     },
     {
       title: 'Activity Discovery',
       description: 'Explore hundreds of curated weekend activities based on your interests and location',
-      image: '/src/8.jpg',
+      image: '/8.jpg',
       icon: <Smartphone size={56} />
     },
     {
       title: 'Social Integration',
       description: 'Connect with friends, build groups, and discover new connections with shared interests',
-      image: '/src/24.jpg',
+      image: '/24.jpg',
       icon: <Users size={56} />
     },
     {
       title: 'Secure & Private',
       description: 'Your data is encrypted and protected. Only see information you want to share',
-      image: '/src/25.jpg',
+      image: '/25.jpg',
       icon: <Shield size={56} />
     }
   ]
@@ -68,7 +68,7 @@ export default function FeaturesPage() {
       <section 
         className="relative pt-48 pb-32 px-6 text-center overflow-hidden"
         style={{
-          backgroundImage: `url('/src/8.jpg')`,
+          backgroundImage: `url('/8.jpg')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',
@@ -155,19 +155,19 @@ export default function FeaturesPage() {
                   title: 'Smart Scheduling Algorithm',
                   description: 'Our proprietary AI learns from your group\'s preferences and finds optimal times that work for everyone.',
                   features: ['Learns from past plans', 'Considers time zones', 'Avoids repeat conflicts', 'Suggests best times'],
-                  image: '/src/5.jpg'
+                  image: '/5.jpg'
                 },
                 {
                   title: 'Intelligent Polling System',
                   description: 'Make fair group decisions with our advanced polling system that ensures every voice is heard.',
                   features: ['Weighted voting', 'Runoff elections', 'Preference ranking', 'Anonymous options'],
-                  image: '/src/6.jpg'
+                  image: '/6.jpg'
                 },
                 {
                   title: 'Activity Discovery Engine',
                   description: 'Explore personalized activity recommendations based on your interests and group preferences.',
                   features: ['Location-based search', 'Rating & reviews', 'Budget filtering', 'Group preferences'],
-                  image: '/src/7.jpg'
+                  image: '/7.jpg'
                 }
               ].map((feature, i) => (
                 <div key={i} className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">

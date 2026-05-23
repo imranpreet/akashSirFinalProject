@@ -29,7 +29,7 @@ export default function ResourcesPage() {
       <section 
         className="relative pt-48 pb-32 px-3 text-center overflow-hidden"
         style={{
-          backgroundImage: `url('/src/5.jpg')`,
+          backgroundImage: `url('/5.jpg')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',
@@ -60,12 +60,12 @@ export default function ResourcesPage() {
             <h3 className="text-6xl md:text-7xl font-black text-black mb-16 text-center">Documentation</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {[
-                { title: 'Getting Started', description: 'Set up your account and join your first group in 5 minutes', image: '/src/1.jpg' },
-                { title: 'Creating Groups', description: 'Learn how to create and manage your planning groups', image: '/src/2.jpg' },
-                { title: 'Scheduling Features', description: 'Master the AI-powered scheduling algorithm', image: '/src/3.jpg' },
-                { title: 'Polling & Voting', description: 'Make decisions the fair and fun way', image: '/src/4.jpg' },
-                { title: 'Activity Discovery', description: 'Find the perfect activities for your group', image: '/src/5.jpg' },
-                { title: 'Mobile App Guide', description: 'Get the most out of WeekendPlanning on mobile', image: '/src/6.jpg' }
+                { title: 'Getting Started', description: 'Set up your account and join your first group in 5 minutes', image: '/1.jpg' },
+                { title: 'Creating Groups', description: 'Learn how to create and manage your planning groups', image: '/2.jpg' },
+                { title: 'Scheduling Features', description: 'Master the AI-powered scheduling algorithm', image: '/3.jpg' },
+                { title: 'Polling & Voting', description: 'Make decisions the fair and fun way', image: '/4.jpg' },
+                { title: 'Activity Discovery', description: 'Find the perfect activities for your group', image: '/5.jpg' },
+                { title: 'Mobile App Guide', description: 'Get the most out of WeekendPlanning on mobile', image: '/6.jpg' }
               ].map((doc, i) => (
                 <div 
                   key={i} 
@@ -107,7 +107,7 @@ export default function ResourcesPage() {
                 { title: 'Mobile App Tips & Tricks', duration: '7:45' }
               ].map((video, i) => (
                 <div key={i} className="relative group rounded-3xl overflow-hidden border-4 border-black h-96 cursor-pointer shadow-xl">
-                  <img src={`/src/${21 + i}.jpg`} alt={video.title} className="w-full h-full object-cover group-hover:scale-105 transition" />
+                  <img src={`/${21 + i}.jpg`} alt={video.title} className="w-full h-full object-cover group-hover:scale-105 transition" />
                   <div className="absolute inset-0 bg-black bg-opacity-60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
                     <div className="text-center">
                       <div className="w-20 h-20 rounded-full border-4 border-lime-400 flex items-center justify-center mb-4">
@@ -173,7 +173,7 @@ export default function ResourcesPage() {
           <div 
             className="text-white p-16 rounded-3xl border-4 border-lime-400 mb-32 relative overflow-hidden"
             style={{
-              backgroundImage: `url('/src/7.jpg')`,
+              backgroundImage: `url('/7.jpg')`,
               backgroundSize: 'cover',
               backgroundPosition: 'center',
               backgroundRepeat: 'no-repeat'
@@ -417,7 +417,7 @@ export default function ResourcesPage() {
           <div 
             className="mb-32 w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] overflow-hidden"
             style={{
-              backgroundImage: `url('/src/9.jpg')`,
+              backgroundImage: `url('/9.jpg')`,
               backgroundSize: 'cover',
               backgroundPosition: 'center',
               backgroundRepeat: 'no-repeat',

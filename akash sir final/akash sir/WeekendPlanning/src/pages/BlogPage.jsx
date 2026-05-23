@@ -14,7 +14,7 @@ export default function BlogPage() {
       category: 'Smart Scheduling',
       author: 'Chad Ostrowski',
       date: 'Mar 15, 2024',
-      image: '/src/3.jpg',
+      image: '/3.jpg',
       readTime: '5 min read'
     },
     {
@@ -23,7 +23,7 @@ export default function BlogPage() {
       category: 'Decision Making',
       author: 'Emma Rodriguez',
       date: 'Mar 12, 2024',
-      image: '/src/4.jpg',
+      image: '/4.jpg',
       readTime: '7 min read'
     },
     {
@@ -32,7 +32,7 @@ export default function BlogPage() {
       category: 'Weekend Planning',
       author: 'James Mitchell',
       date: 'Mar 10, 2024',
-      image: '/src/5.jpg',
+      image: '/5.jpg',
       readTime: '6 min read'
     },
     {
@@ -41,7 +41,7 @@ export default function BlogPage() {
       category: 'Team Coordination',
       author: 'Sarah Chen',
       date: 'Mar 8, 2024',
-      image: '/src/6.jpg',
+      image: '/6.jpg',
       readTime: '4 min read'
     },
     {
@@ -50,7 +50,7 @@ export default function BlogPage() {
       category: 'Social Connection',
       author: 'Michael Torres',
       date: 'Mar 5, 2024',
-      image: '/src/7.jpg',
+      image: '/7.jpg',
       readTime: '8 min read'
     },
     {
@@ -59,7 +59,7 @@ export default function BlogPage() {
       category: 'Fun Ideas',
       author: 'Lisa Anderson',
       date: 'Mar 1, 2024',
-      image: '/src/8.jpg',
+      image: '/8.jpg',
       readTime: '10 min read'
     },
     {
@@ -68,7 +68,7 @@ export default function BlogPage() {
       category: 'Group Activities',
       author: 'David Wilson',
       date: 'Feb 28, 2024',
-      image: '/src/21.jpg',
+      image: '/21.jpg',
       readTime: '6 min read'
     },
     {
@@ -77,7 +77,7 @@ export default function BlogPage() {
       category: 'Decision Making',
       author: 'Rachel Green',
       date: 'Feb 25, 2024',
-      image: '/src/22.jpg',
+      image: '/22.jpg',
       readTime: '5 min read'
     },
     {
@@ -86,7 +86,7 @@ export default function BlogPage() {
       category: 'Smart Scheduling',
       author: 'Tom Jackson',
       date: 'Feb 22, 2024',
-      image: '/src/23.jpg',
+      image: '/23.jpg',
       readTime: '4 min read'
     },
     {
@@ -95,7 +95,7 @@ export default function BlogPage() {
       category: 'Weekend Planning',
       author: 'Alex Chen',
       date: 'Feb 20, 2024',
-      image: '/src/24.jpg',
+      image: '/24.jpg',
       readTime: '7 min read'
     },
     {
@@ -104,7 +104,7 @@ export default function BlogPage() {
       category: 'Team Coordination',
       author: 'Dr. Sarah Mitchell',
       date: 'Feb 18, 2024',
-      image: '/src/25.jpg',
+      image: '/25.jpg',
       readTime: '9 min read'
     },
     {
@@ -113,7 +113,7 @@ export default function BlogPage() {
       category: 'Fun Ideas',
       author: 'Adventure Andy',
       date: 'Feb 16, 2024',
-      image: '/src/26.jpg',
+      image: '/26.jpg',
       readTime: '8 min read'
     },
     {
@@ -122,7 +122,7 @@ export default function BlogPage() {
       category: 'Group Activities',
       author: 'Virtual Victor',
       date: 'Feb 14, 2024',
-      image: '/src/21.jpg',
+      image: '/21.jpg',
       readTime: '5 min read'
     },
     {
@@ -131,7 +131,7 @@ export default function BlogPage() {
       category: 'Social Connection',
       author: 'Connection Coach',
       date: 'Feb 12, 2024',
-      image: '/src/22.jpg',
+      image: '/22.jpg',
       readTime: '6 min read'
     },
     {
@@ -140,7 +140,7 @@ export default function BlogPage() {
       category: 'Smart Scheduling',
       author: 'Global Gary',
       date: 'Feb 10, 2024',
-      image: '/src/3.jpg',
+      image: '/3.jpg',
       readTime: '7 min read'
     },
     {
@@ -149,7 +149,7 @@ export default function BlogPage() {
       category: 'Fun Ideas',
       author: 'Seasonal Sam',
       date: 'Feb 8, 2024',
-      image: '/src/4.jpg',
+      image: '/4.jpg',
       readTime: '6 min read'
     },
     {
@@ -158,7 +158,7 @@ export default function BlogPage() {
       category: 'Team Coordination',
       author: 'Leadership Laura',
       date: 'Feb 5, 2024',
-      image: '/src/5.jpg',
+      image: '/5.jpg',
       readTime: '8 min read'
     },
     {
@@ -167,7 +167,7 @@ export default function BlogPage() {
       category: 'Adventure Ideas',
       author: 'Green Gregory',
       date: 'Feb 2, 2024',
-      image: '/src/6.jpg',
+      image: '/6.jpg',
       readTime: '7 min read'
     }
   ]
@@ -206,7 +206,7 @@ export default function BlogPage() {
       <section 
         className="relative pt-48 pb-32 px-6 text-center overflow-hidden"
         style={{
-          backgroundImage: `url('/src/11.jpg')`,
+          backgroundImage: `url('/11.jpg')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',
@@ -318,7 +318,7 @@ export default function BlogPage() {
             <h2 className="text-7xl md:text-8xl font-black text-black mb-16 text-center">Featured Article</h2>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-black h-80">
-                <img src="/src/11.jpg" alt="featured" className="w-full h-full object-cover" />
+                <img src="/11.jpg" alt="featured" className="w-full h-full object-cover" />
               </div>
               <div>
                 <div className="inline-block bg-lime-400 text-black px-6 py-3 rounded-full font-black text-xl mb-6">
@@ -347,10 +347,10 @@ export default function BlogPage() {
             <h2 className="text-7xl md:text-8xl font-black text-black mb-16 text-center">Meet Our Authors</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
               {[
-                { name: 'Chad Ostrowski', articles: 12, image: '/src/21.jpg' },
-                { name: 'Emma Rodriguez', articles: 8, image: '/src/22.jpg' },
-                { name: 'James Mitchell', articles: 15, image: '/src/23.jpg' },
-                { name: 'Sarah Chen', articles: 10, image: '/src/24.jpg' }
+                { name: 'Chad Ostrowski', articles: 12, image: '/21.jpg' },
+                { name: 'Emma Rodriguez', articles: 8, image: '/22.jpg' },
+                { name: 'James Mitchell', articles: 15, image: '/23.jpg' },
+                { name: 'Sarah Chen', articles: 10, image: '/24.jpg' }
               ].map((author, i) => (
                 <div key={i} className="text-center">
                   <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-black mb-6 h-64">
