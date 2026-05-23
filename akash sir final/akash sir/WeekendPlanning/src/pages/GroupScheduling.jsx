@@ -14,7 +14,7 @@ export default function GroupScheduling({ currentUser }) {
   useEffect(() => {
     const fetchVenues = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/venues')
+        const res = await fetch('/api/venues')
         const data = await res.json()
         setVenues(data)
       } catch (error) {

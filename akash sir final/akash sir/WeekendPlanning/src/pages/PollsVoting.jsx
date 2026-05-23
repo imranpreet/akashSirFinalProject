@@ -15,7 +15,7 @@ export default function PollsVoting({ currentUser }) {
 
   const fetchPolls = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/polls')
+      const res = await fetch('/api/polls')
       const data = await res.json()
       setPolls(data)
     } catch (error) {
@@ -31,7 +31,7 @@ export default function PollsVoting({ currentUser }) {
 
   const handleVote = async (pollId, optionId) => {
     try {
-      const res = await fetch(`http://localhost:5000/api/polls/${pollId}/vote/${optionId}`, { method: 'POST' })
+      const res = await fetch(`/api/polls/${pollId}/vote/${optionId}`, { method: 'POST' })
       const data = await res.json()
       if (data.success) {
         // Refresh polls after voting
@@ -54,7 +54,7 @@ export default function PollsVoting({ currentUser }) {
     }
 
     try {
-      const res = await fetch('http://localhost:5000/api/polls', {
+      const res = await fetch('/api/polls', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question: newPoll.question, options: validOptions })

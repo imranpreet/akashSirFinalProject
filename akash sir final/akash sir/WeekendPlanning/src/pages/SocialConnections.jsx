@@ -53,7 +53,7 @@ export default function SocialConnections({ currentUser }) {
   useEffect(() => {
     const fetchConnections = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/connections')
+        const res = await fetch('/api/connections')
         const json = await res.json()
         setData(json)
       } catch (error) {
